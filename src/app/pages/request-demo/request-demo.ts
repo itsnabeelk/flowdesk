@@ -17,8 +17,8 @@ export class RequestDemo implements OnInit {
       title: 'Request a Demo | FlowDesk',
       description: 'Request a live demo of FlowDesk to see how it can streamline approvals, asset management, and team workflows for your business.',
       keywords: 'FlowDesk demo, request demo, workflow automation demo',
-      url: 'https://flowdesk.com/request-demo',
-      image: 'https://flowdesk.com/assets/og/request-demo.jpg'
+      url: 'https://api.flowdesq.com/request-demo',
+      image: 'https://api.flowdesq.com/img/og/book_demo.jpeg'
     });
   }
 }

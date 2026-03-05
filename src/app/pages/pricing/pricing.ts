@@ -17,8 +17,8 @@ export class Pricing implements OnInit, AfterViewInit {
       title: 'Pricing | FlowDesk',
       description: 'Explore flexible FlowDesk pricing plans for teams and businesses. Choose the right workflow automation solution for your organization.',
       keywords: 'FlowDesk pricing, workflow automation pricing, business management software cost',
-      url: 'https://flowdesk.com/pricing',
-      image: 'https://flowdesk.com/assets/og/pricing.jpg'
+      url: 'https://api.flowdesq.com/pricing',
+      image: 'https://api.flowdesq.com/img/og/price.jpeg'
     });
   }
 
