@@ -1,7 +1,6 @@
 import { Component, AfterViewInit, OnDestroy, signal } from '@angular/core';
 import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
-import { PreLoader } from './pre-loader/pre-loader';
 
 import Lenis from 'lenis';
 import gsap from 'gsap';
@@ -12,7 +11,7 @@ import { Header } from "./shared/header/header";
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, PreLoader, Footer, Header],
+  imports: [RouterOutlet, Footer, Header],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

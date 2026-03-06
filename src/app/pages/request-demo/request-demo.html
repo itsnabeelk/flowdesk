@@ -53,33 +53,109 @@
                 <div class="col-md-12 col-lg-6">
                     <div class="right-demo-enquire">
                         <h6>Please fill in your details to continue</h6>
-                        <form class="form-wrapper">
+                        <form class="form-wrapper" (ngSubmit)="submitDemo(demoForm)" #demoForm="ngForm">
+
+                            <!-- NAME -->
                             <div class="floating-label">
-                                <input type="text" placeholder=" " required />
+
+                                <input type="text" name="name" [(ngModel)]="demo.name" #name="ngModel" required
+                                    minlength="2" pattern="^[a-zA-Z ]+$" placeholder=" ">
+
                                 <label>Name <span class="required">*</span></label>
+
+                                <small class="text-danger" *ngIf="name.touched && name.errors?.['required']">
+                                    Name is required
+                                </small>
+
+                                <small class="text-danger" *ngIf="name.touched && name.errors?.['minlength']">
+                                    Name must be at least 2 characters
+                                </small>
+
+                                <small class="text-danger" *ngIf="name.touched && name.errors?.['pattern']">
+                                    Name must contain letters only
+                                </small>
+
                             </div>
 
+
+                            <!-- EMAIL -->
                             <div class="floating-label">
-                                <input type="email" placeholder=" " required />
+
+                                <input type="email" name="email" [(ngModel)]="demo.email" #email="ngModel" required
+                                    email placeholder=" ">
+
                                 <label>Email <span class="required">*</span></label>
+
+                                <small class="text-danger" *ngIf="email.touched && email.errors?.['required']">
+                                    Email is required
+                                </small>
+
+                                <small class="text-danger" *ngIf="email.touched && email.errors?.['email']">
+                                    Enter a valid email address
+                                </small>
+
                             </div>
 
-                            <!-- Phone -->
+
+                            <!-- PHONE -->
                             <div class="floating-label">
-                                <input type="tel" placeholder=" " inputmode="numeric" pattern="[0-9]*" required />
+
+                                <input type="tel" name="phone" [(ngModel)]="demo.phone" #phone="ngModel" required
+                                    minlength="7" maxlength="15" inputmode="numeric" pattern="^[0-9]+$"
+                                    (keypress)="numbersOnly($event)" placeholder=" ">
+
                                 <label>Mobile <span class="required">*</span></label>
+
+                                <small class="text-danger" *ngIf="phone.touched && phone.errors?.['required']">
+                                    Phone number is required
+                                </small>
+
+                                <small class="text-danger" *ngIf="phone.touched && phone.errors?.['pattern']">
+                                    Only numbers allowed
+                                </small>
+
+                                <small class="text-danger" *ngIf="phone.touched && phone.errors?.['minlength']">
+                                    Phone must be at least 7 digits
+                                </small>
+
+                                <small class="text-danger" *ngIf="phone.touched && phone.errors?.['maxlength']">
+                                    Phone cannot exceed 15 digits
+                                </small>
+
                             </div>
 
+
+                            <!-- MESSAGE -->
                             <div class="floating-label">
-                                <textarea rows="4" placeholder=" " required></textarea>
+
+                                <textarea rows="4" name="message" [(ngModel)]="demo.message" #message="ngModel" required
+                                    minlength="5" placeholder=" "></textarea>
+
                                 <label>Message <span class="required">*</span></label>
+
+                                <small class="text-danger" *ngIf="message.touched && message.errors?.['required']">
+                                    Message is required
+                                </small>
+
+                                <small class="text-danger" *ngIf="message.touched && message.errors?.['minlength']">
+                                    Message must be at least 5 characters
+                                </small>
+
                             </div>
 
+
+                            <!-- SUBMIT -->
                             <div class="main-btn-out mt-5">
-                                <a href="index.html" class="main-btn">Book a demo</a>
-                            </div>
-                        </form>
 
+                                <button type="submit" class="main-btn" [disabled]="sending || demoForm.invalid">
+
+                                    {{ sending ? 'Sending...' : 'Book a demo' }}
+
+                                </button>
+
+                            </div>
+
+                        </form>
                     </div>
                 </div>
             </div>
@@ -192,3 +268,44 @@
         </div>
     </div>
 </section>
+
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1200">
+
+    <!-- SUCCESS TOAST -->
+    <div #successToast class="toast align-items-center text-white bg-success border-0" role="alert"
+        aria-live="assertive" aria-atomic="true">
+
+        <div class="d-flex">
+
+            <div class="toast-body">
+                ✔ Demo request sent successfully
+            </div>
+
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast">
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ERROR TOAST -->
+    <div #errorToast class="toast align-items-center text-white bg-danger border-0" role="alert" aria-live="assertive"
+        aria-atomic="true">
+
+        <div class="d-flex">
+
+            <div class="toast-body">
+                Something went wrong
+            </div>
+
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast">
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

@@ -17,8 +17,8 @@ export class TermsConditions implements OnInit {
       title: 'Terms & Conditions | FlowDesk',
       description: 'Read the FlowDesk terms and conditions governing the use of our platform and services.',
       keywords: 'FlowDesk terms, terms and conditions, user agreement',
-      url: 'https://api.flowdesq.com/terms-conditions',
-      image: 'https://flowdesk.com/assets/og/terms.jpg'
+      url: 'https://api.flowdesq.com/terms_and_conditions',
+      image: 'https://api.flowdesq.com/assets/og/book_demo.jpg'
     });
   }
 }

@@ -17,7 +17,7 @@ export class PrivacyPolicy implements OnInit {
       description: 'Read the FlowDesk privacy policy to understand how we collect, use, and protect your personal information.',
       keywords: 'FlowDesk privacy policy, data protection, user privacy',
       url: 'https://api.flowdesq.com/privacy_policy',
-      image: 'https://flowdesk.com/assets/og/privacy.jpg'
+      image: 'https://api.flowdesq.com/assets/og/privacy.jpg'
     });
   }
 }

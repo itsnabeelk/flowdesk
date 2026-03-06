@@ -22,7 +22,7 @@ export class Home implements OnInit, AfterViewInit {
       description: 'Manage assets, approvals, workflows, and teams with FlowDesk. A powerful business operations platform.',
       keywords: 'FlowDesk ERP, workflow automation, business management software',
       url: 'https://api.flowdesq.com',
-      image: 'https://api.flowdesq.com/img/og/home.jpeg'
+      image: 'https://api.flowdesq.com/img/og/home.jpg'
     });
   }
 

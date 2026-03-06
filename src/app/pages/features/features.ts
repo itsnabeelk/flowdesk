@@ -15,7 +15,7 @@ export class Features implements OnInit, AfterViewInit {
       description: 'Discover FlowDesk powerful features including workflow automation, approvals, asset tracking and team management.',
       keywords: 'FlowDesk features, workflow automation, approval system, asset management software',
       url: 'https://api.flowdesq.com/features',
-      image: 'https://api.flowdesq.com/img/og/features.jpeg'
+      image: 'https://api.flowdesq.com/img/og/features.jpg'
     });
   }
 

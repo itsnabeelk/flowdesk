@@ -1,5 +1,5 @@
 export const environment = {
     production: false,
-    API_URL: 'http://localhost:4000',
-    ASSET_URL: 'http://localhost:4000'
+    API_URL: 'http://localhost:5000/api',
+    ASSET_URL: 'http://localhost:5000'
 };
